@@ -1,0 +1,30 @@
+type: feat / fix / refactor / test / chore / doc / perf / ci / style
+
+problem:
+  summary: > # > 는 아래 내용 한줄로 묶음
+    test_session_expiry 테스트가 
+    간헐적으로 실패함
+  context: | # | 는 아래 내용 여러줄로 묶음
+    Redis reconnect 이후 세션이 유지되지 않는 것으로 보임.
+    CI에서 간헐적으로 실패하며 로컬에서는 재현이 어려움.
+
+entry_points:
+  - src/auth/session.ts
+  - src/auth/refresh.ts
+
+# scope 는 전체를 읽으라는 뜻이 아니라 포함/제외 기준을 정하는 것
+# 이 내용은 llm 이 아니라 tool 이 사용하게 됨
+scope:
+  include:
+    - src/auth/**
+
+allowed_actions:
+  - edit_code
+  - run_tests
+
+constraints:
+  - 외부 의존성 추가 금지
+  - public API 시그니처 변경 금지
+
+notes:
+  - 이슈는 모바일 환경에서 더 자주 발생함
